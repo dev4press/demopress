@@ -7,7 +7,7 @@ Description:       Generate demo content for newly created websites used during 
 Author:            Milan Petrovic
 Author URI:        https://www.dev4press.com/
 Text Domain:       demopress
-Version:           3.0
+Version:           3.0.1
 Requires at least: 6.2
 Tested up to:      7.2
 Requires PHP:      8.0

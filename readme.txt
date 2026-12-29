@@ -2,7 +2,7 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, demo data, lorem ipsum, bbpress, woocommerce
-Stable tag: 3.0
+Stable tag: 3.0.1
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -80,6 +80,10 @@ Open **DemoPress → Tools → Remove Generated Data** and select the content ty
 
 == Changelog ==
 
+= 3.0.1 (2026.12.30) =
+* Edit: Dev4Press Library 5.6.6
+* Fix: issue related to the use of Pixabay image generator
+
 = 3.0 (2026.11.28) =
 * New: require PHP 8.0 and WordPress 6.2 or newer
 * New: load dependencies with Composer
@@ -114,6 +118,9 @@ Open **DemoPress → Tools → Remove Generated Data** and select the content ty
 Full changelog: [DemoPress Changelog](https://www.dev4press.com/plugins/demopress/changelog/)
 
 == Upgrade Notice ==
+= 3.0.1 =
+Fixes a hang during post generation with Pixabay featured images.
+
 = 3.0 =
 DemoPress 3.0 requires WordPress 6.2 or later and PHP 8.0 or later. It updates the bundled generators and restores the generator cards on the overview.
 
