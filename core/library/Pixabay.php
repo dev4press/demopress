@@ -42,38 +42,35 @@ class Pixabay extends Library {
 		$words = array_merge( $words, $this->_words );
 		$words = array_unique( $words );
 
-		$key = 0;
+		foreach ( $words as $word ) {
+			$images = $this->find_images( $word, $args );
 
-		$images = $this->find_images( $words[ $key ], $args );
-
-		$image  = false;
-		$unique = false;
-
-		while ( $unique === false ) {
-			foreach ( $images as $img ) {
-				$check = 'pixabay-' . $img->slug . '-' . $img->id;
-
-				if ( ! in_array( $check, $this->_cache ) && ! demopress_db()->check_if_image_exists( $check ) ) {
-					$image          = $img;
-					$this->_cache[] = $check;
-					break 2;
-				}
+			if ( is_wp_error( $images ) ) {
+				return $images;
 			}
 
-			$key ++;
-			$images = $this->find_images( $words[ $key ], $args );
+			foreach ( $images as $image ) {
+				$slug = 'pixabay-' . $image->slug . '-' . $image->id;
+
+				if ( in_array( $slug, $this->_cache, true ) || demopress_db()->check_if_image_exists( $slug ) ) {
+					continue;
+				}
+
+				$selected = $image->by_name( $size );
+				$this->_cache[] = $slug;
+
+				return array(
+					'url'  => $selected->url,
+					'data' => array(
+						'slug'  => $slug,
+						'name'  => $slug . '.' . $image->extension,
+						'title' => $image->name
+					)
+				);
+			}
 		}
 
-		$i = $image->by_name( $size );
-
-		return array(
-			'url'  => $i->url,
-			'data' => array(
-				'slug'  => 'pixabay-' . $image->slug . '-' . $image->id,
-				'name'  => 'pixabay-' . $image->slug . '-' . $image->id . '.' . $image->extension,
-				'title' => $image->name
-			)
-		);
+		return new WP_Error( 'image_failed', __( "No unused Pixabay images found.", "demopress" ) );
 	}
 
 	private function find_images( $query, $args ) {
@@ -83,8 +80,6 @@ class Pixabay extends Library {
 
 		if ( is_wp_error( $images ) ) {
 			return $images;
-		} else if ( empty( $images->results ) ) {
-			new WP_Error( 'image_failed', __( "No results received.", "demopress" ) );
 		}
 
 		shuffle( $images->results );

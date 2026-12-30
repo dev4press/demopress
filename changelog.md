@@ -2,6 +2,11 @@
 
 ## Changelog
 
+### Version: 3.0.1 / december 30 2026
+
+* **edit** Dev4Press Library 5.6.6
+* **fix** issue related to the use of Pixabay image generator
+
 ### Version: 3.0 / november 28 2026
 
 * **new** require PHP 8.0 and WordPress 6.2 or newer

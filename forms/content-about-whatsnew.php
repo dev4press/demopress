@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// include( DEMOPRESS_PATH . 'forms/content-about-minor.php' );
+include( DEMOPRESS_PATH . 'forms/content-about-minor.php' );
 
 ?>
 
